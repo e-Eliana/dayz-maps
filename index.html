@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DayZ MPMissions Index · 77 Maps · v03</title>
+<style>
+:root{
+  --bg:#090b10;--panel:#111722;--line:#263244;--text:#e7edf5;--muted:#91a0b4;
+  --cyan:#00e5ff;--lime:#d8ff36;--amber:#ffbd59;--red:#ff5c5c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% -10%,#12303a 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1500px;margin:auto;padding:28px}
+.top{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:24px;flex-wrap:wrap}
+.kicker{font:11px/1.4 ui-monospace,monospace;letter-spacing:.18em;color:var(--cyan)}
+h1{font-size:clamp(26px,4vw,42px);letter-spacing:-.04em;margin:8px 0}
+.sub{color:var(--muted);max-width:780px}
+.stats{display:flex;gap:10px;flex-wrap:wrap}
+.stat{border:1px solid var(--line);background:#0d141e;border-radius:12px;padding:10px 14px;min-width:90px;text-align:center}
+.stat b{font-size:22px;display:block;line-height:1.2}
+.stat span{color:var(--muted);font:10px ui-monospace,monospace;letter-spacing:.08em}
+.stat.ok b{color:var(--lime)}
+.stat.part b{color:var(--cyan)}
+.stat.miss b{color:var(--red)}
+.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:10px;margin:18px 0}
+input,select{background:#0d141e;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 14px;outline:none}
+input:focus,select:focus{border-color:var(--cyan)}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.filter{background:#111722;border:1px solid var(--line);color:var(--muted);padding:9px 12px;border-radius:9px;cursor:pointer;font:12px ui-monospace,monospace}
+.filter.active{border-color:var(--cyan);color:var(--cyan);background:#09212a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:linear-gradient(145deg,#141d29,#0e141e);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:flex;flex-direction:column;transition:.18s;min-height:300px}
+.card:hover{transform:translateY(-2px);border-color:#3c6471}
+.thumb{height:140px;background:#0a1018;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d1520,#121c28 50%,#0a1018);color:#3a4a5c;font:11px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.body{padding:14px 15px 15px;display:flex;flex-direction:column;flex:1}
+.head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.num{font:10px ui-monospace,monospace;color:#617186}
+.status{font:9px ui-monospace,monospace;letter-spacing:.04em;border:1px solid #3a4657;border-radius:20px;padding:4px 7px;color:var(--muted);white-space:nowrap}
+.status.confirm{color:var(--lime);border-color:#52632c}
+.status.partial{color:var(--cyan);border-color:#2a5a66}
+.status.included{color:var(--amber);border-color:#70532c}
+h2{font-size:15px;margin:10px 0 2px;line-height:1.25}
+.author{color:var(--muted);font-size:12px}
+.note{color:#7a8a9c;font-size:11px;margin-top:6px;line-height:1.35;flex:1}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.link{font:11px ui-monospace,monospace;color:var(--cyan);text-decoration:none;border:1px solid #2a4a55;padding:6px 9px;border-radius:8px}
+.link:hover{background:#0a1f28}
+.link.disabled{color:#556;border-color:#2a3140;pointer-events:none}
+.footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="kicker">DAYZ · MPMISSIONS · COLLECTION 3168935104</div>
+      <h1>Mission Index · 77 Maps</h1>
+      <p class="sub">Verified public sources for <code>mpmissions</code> folders. Marked confirmed only when a repo exists and contains a usable mission.</p>
+    </div>
+    <div class="stats">
+      <div class="stat ok"><b id="c-ok">0</b><span>CONFIRMED</span></div>
+      <div class="stat part"><b id="c-part">0</b><span>PARTIAL</span></div>
+      <div class="stat miss"><b id="c-miss">0</b><span>NO SOURCE</span></div>
+      <div class="stat"><b id="total">77</b><span>TOTAL</span></div>
+    </div>
+  </div>
+
+  <div class="filters">
+    <button class="filter active" id="all" data-filter="all">All</button>
+    <button class="filter" data-filter="github">Confirmed</button>
+    <button class="filter" data-filter="partial">Partial</button>
+    <button class="filter" data-filter="included">In mod</button>
+    <button class="filter" data-filter="missing">No source</button>
+  </div>
+
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="Search map, author or repo…">
+    <select id="sort">
+      <option value="num">Original order</option>
+      <option value="az">A → Z</option>
+      <option value="za">Z → A</option>
+      <option value="status">By status</option>
+    </select>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="footer">
+    v03 · Cross-checked Workshop + GitHub · Namalsk official = SumrakDZN · DeerIsle official = johnmclane666 · Thumbnails = Steam Workshop previews
+  </div>
+</div>
+
+<script>
+const maps = [
+  {n:1, name:"Alteria Official", author:"JohnMcLane1", github:null, status:"No public mission repo. Discord / XZone-JMC ecosystem.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/10701337372615256018/538428F6CBBD597F1DA83565F3175E03E8EF79F7/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:2, name:"Anastara", author:"BATTLESQUATCH", github:"https://github.com/BATTLESQUATCH/anastara-mission", status:"dayzOffline.anastara", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/13962645552408557192/8E32C63B70195EAF9041B888186DDC10DD895DDD/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:3, name:"Azalea", author:"Ollie", github:null, status:"Closed project / no public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/9876502593781456883/C3BC7E413E9C91946CA2BAAE9E540D20A5CF4B68/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:4, name:"Banov", author:"KubeloLive", github:"https://github.com/KubeloLive/Banov-Central-Economy", status:"dayzOffline.banov", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/16364242192682500698/7002ED69E9D924C6E5C4C572A53F3217BED38676/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:5, name:"Barrington", author:"LoneStoner", github:null, status:"Mirror at git.ej-games.com (Br3ntB). No stable direct GitHub.", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/12778063262438087849/1F7AD824F8CC92096605803E280438AF892DA09C/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:6, name:"BearIsland", author:"Out", github:"https://github.com/gotthardsen/BearIsland-Mission-files", status:"empty.BearIsland · linked by author on Workshop", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/2106052996915675831/AA740A0EF1D54D6A516B26E7E842FDC00913D4D0/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:7, name:"Chiemsee", author:"Lugge", github:"https://github.com/Core2Quad1/Updated-DayZ-Chiemsee-Mission-Files", status:"dayzOffline.chiemsee · community pack (1.26)", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/943969003349579085/7C72EF95F2EF49BCEAE0879AFC2732B144DBD50D/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:8, name:"Deadfall", author:"Raytone", github:"https://github.com/RaytoneDeadfall/DeadfallServerFiles", status:"Official author repo", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/2182617746142527872/B5F13B207F68AA6B194367FA8892F055C515E9D5/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:9, name:"DeerIsle", author:"JohnMcLane1", github:"https://github.com/johnmclane666/Deerisle-Stable", status:"empty.deerisle (V5.9) · official author", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/10132444733945394883/8CA6813A0D7759582F95F5BA2A57A3C059B6E6A5/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:10, name:"DoorCountyExperimental", author:"Hydroblast", github:null, status:"In development / private.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/17134894593296939461/A1CCE2006EECB904C77FF88A655E5F5CC789C9CC/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:11, name:"ElderWoodz Map", author:"ik(e_0)zzy", github:null, status:"Coming Soon · no public files.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/2344755577786436639/AF5A2196AF7E59592B8B3D2A3F8FCA9338976941/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:12, name:"Esseker", author:"RonhillUltra", github:"https://github.com/InclementDab/Esseker-Server", status:"Mission Files/dayzOffline.Esseker", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/1702908137016695606/BC148A6B579856CEE1C0BFB1AF73DE7199E4041F/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:13, name:"Iztek", author:"Kvoila", github:"https://github.com/ItsZarge/IztekMissionFiles", status:"empty.Iztek", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/16290506153250481366/7D28DFA25752B1F6CD2496A393926FECC61A530F/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:14, name:"Japan", author:"RedHunter", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/17458429688873258315/59EAA299B1580FFF7AEC0B901D6F65C9FEC65B55/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:15, name:"Melkart_Official", author:"RaLukas", github:null, status:"Only generic server configs found.", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/2490001734562640637/E82CA96F782D3C420F9D0076433CC53CB0143259/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:16, name:"Namalsk Island", author:"Sumrak", github:"https://github.com/SumrakDZN/Namalsk-Server", status:"regular.namalsk / hardcore.namalsk · official Sumrak", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/1753561829216587857/B1346B115B990BD8D70940BA2BDDEF020E429C6D/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:17, name:"Newyork", author:"RedHunter", github:null, status:"Keys/mission via XZone Discord.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/17458429688873258315/59EAA299B1580FFF7AEC0B901D6F65C9FEC65B55/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:18, name:"Nyheim", author:"Lumi / kerkkoh", github:"https://github.com/kerkkoh/nyheim", status:"empty.nyheim / .SERVER_FILES", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/2054249661371478762/22244D7BFC83CD2879E8AD7E0F3B2036BEB45E76/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:19, name:"PNW", author:"D3G0 STANK", github:null, status:"ServerZ references only · no dedicated repo.", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/14226700553859824351/4DDD57773F34FCFFA791BCC4B0B89F1044372883/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:20, name:"Rio de Janeiro Map", author:"AdrianoGames2017", github:null, status:"Files embedded in Workshop mod.", kind:"included",
+   img:"https://images.steamusercontent.com/ugc/9930820933745488055/8051A9817A2811D20CE7389B87210A028F9E8D62/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:21, name:"Rostowmap", author:"CypeRevenge", github:"https://github.com/CypeR79/DayZ-Projects", status:"Author multi-map repo (not exclusive).", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/16149958140786653178/EF0C9ED166FC0C7641CDFD97CF60D0617D1B0CC2/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:22, name:"Saxonya", author:"PhY$iO", github:null, status:"WIP · no public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/25430472022729068/2CDAE05DD0A8A175FA7CC25ED048E23FBB1B050C/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:23, name:"Stranded", author:"PapaKhan", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/1788515995793919609/528B53CFC2CE3BD05DED41F2AC11CEF757A19668/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:24, name:"Stuart Island", author:"Lumi", github:null, status:"git.ej-games mirror · no direct GitHub.", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/1022823957667180978/11AB8647F8C1139824689EE8413F017B787C083F/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:25, name:"TakistanPlus", author:"CypeRevenge", github:"https://github.com/CypeR79/DayZ-Projects", status:"Same multi-map author repo as Rostow.", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/15926529878995914633/FD6481F22058438DD2980689A03FE8412E70E129/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:26, name:"Utes", author:"zisb / BI", github:null, status:"Bohemia sample terrain · not a full custom mission.", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/1799726164804293194/EECDFADA1AC630CA272321409D87EEB49A9CCD58/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:27, name:"Valning Map", author:"Avoka", github:null, status:"Claimed repo unverified. No confirmed public source.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/1259268007356269851/539EB9ECB8C93780F42546C0E7990C01ABE1A276/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:28, name:"VELA", author:"Maestro / c4pwn", github:"https://github.com/c4pwn/vela", status:"empty.Vela · linked from Workshop", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/2001318143261571508/FC749C2409245E6F42F5B0B3B4122E55A1961059/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:29, name:"SwansIsland", author:"JohnMcLane1", github:"https://github.com/johnmclane666/DayZ-Swansisland", status:"empty.swansisland · JMC ecosystem", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/1726549148033923304/5EBA50CA314E2CB270F08114AC4298AA7A8F13CD/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:30, name:"Orsek", author:"basti2208", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/2372902440592440738/2846449743BFD18D2578C92F1F28B5A7204C5FF4/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:31, name:"FogFall", author:"united76military", github:null, status:"Files embedded in Workshop mod.", kind:"included",
+   img:"https://images.steamusercontent.com/ugc/17595377491156920623/8420636EE5111EC48D228E0E8647A7CEB14200C6/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:32, name:"Sarov Map", author:"Fenix", github:null, status:"Rostow remake · files in the mod.", kind:"included",
+   img:"https://images.steamusercontent.com/ugc/2462977603830600775/7F521DE778FFC716B0DFB35785F1EE5C9325A0C5/?imw=268&imh=268&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:33, name:"SkyIsland Map", author:":)", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/1813273753956246937/1C97D9F488AB605074533457A335EF5337B1316F/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:34, name:"Scotland-DayZ", author:"Ckignition009", github:null, status:"WIP · no public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/2468613527876034710/41D9AFABA9C745BC2DBCA45B5D902ABB0DD550AD/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:35, name:"Scalasaig", author:"Vorian Dexter", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/2466358640175433173/A6D8D1C380DE23345399BC35D02B2A8AAACD1B70/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:36, name:"Antoria", author:"VLAD", github:null, status:"Hub: antoria.uk · no GitHub repo.", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/13275745331515172827/0104A8672B89B0E684579AC349CE3D2A136CC3C4/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:37, name:"Mystery Island", author:"Kyroツ", github:null, status:"Workshop mentions custom mission · no repo.", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/2466373690685727503/391C081156168B1885829760883A6960441D4534/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:38, name:"Muerta Islands", author:"Sylver", github:null, status:"Discord only (TruSurvival / Workshop).", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/2500142617302077910/35A528FE9FA9CCA745873C5E94717544DE021DAC/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:39, name:"North Takistan", author:"Rezlind", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/12955360999242745643/FAFD2F88CC4DE3FA745DEA57F41601669430EC28/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:40, name:"Empty Map", author:"Fenix / BI", github:"https://github.com/BohemiaInteractive/DayZ-Central-Economy", status:"Bohemia base template · not a custom map.", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/2100423497553134303/48703F79862817E7AA2AA5951AA4E49CFEB75A38/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:41, name:"STALKER NewHorizon ChernobylZone", author:"SOLIB", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/1815514859112880777/6F5A5B818B09C53140D8A8093B8E82F4992795FC/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:42, name:"ROS", author:"Vadenko", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/2504648580557627753/8C8C97061B7129A38E0611152C75B8C9185B0CBD/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:43, name:"Zone", author:"PACCBET", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/2508027773715823378/205F0B88683E87C04E92FF2D42667A3D9A58F811/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:44, name:"Raman", author:"CypeRevenge", github:"https://github.com/CypeR79/DayZ-Projects", status:"Raman/newmissionfiles in author repo.", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/13900152896578938703/4038F50941DF2EA6C9BAB69DD77D4845AFED336B/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:45, name:"Scilly_Island", author:"barneyrubzz", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/15040005012715077335/9419EE3637FE50E7E9289E4287EDD29DAEA21C95/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:46, name:"Sahinkaya Official", author:"JohnMcLane1", github:null, status:"Experimental · no public mission repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/56966281328163480/0A9FC964043BB6CF70BB92D5ABAB8FA67327942E/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:47, name:"SantaBarbara Island", author:"Crash", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/54715116257881285/8BAE0163E6F172D320146288D762431BA3CE1C5C/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:48, name:"Green County", author:"Hellmaker2a", github:"https://github.com/davidou2a/GreenCountyFiles", status:"dayzOffline.GreenCounty + ColdWeather", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/9427727767373970821/B0865BD15CA234897EBF220552ADE5EB2CC135FF/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:49, name:"Florianopolis_Map", author:"AdrianoGames2017", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/16370066375763612130/8FBDBF777C108C112ADB21463AEFC3CE5384145F/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:50, name:"Arcadia Dev Map", author:"GamingwithJC", github:null, status:"Restricted access.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/15591950708468627692/F09B7F86B3C4090C7DBA49E436F7C1BFA90845D0/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:51, name:"Metropolis", author:"wabadahabada", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/11862948716958157586/6AEB7A8FC54F0ABEDAF4629E672EB2427899B9AF/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:52, name:"NewIsland", author:"Xx djo 71 xX", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/17753636008185642639/A9B0E98E3679634CD03DC82C90F71530597A5BED/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:53, name:"Novikostok", author:"de_dog", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/18129968594917875788/FD6031A936A668DC7ACACE408F1201986276ECAD/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:54, name:"Acadia", author:"Wilks Checkov", github:null, status:"WIP · no public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/23178672176031208/B2D98D257FE7A4CB42B256D2C2EE46A9A367058C/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:55, name:"Mensk Island", author:"Kyroツ", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/17220964618294676179/968BCAB017CA9C8A350E236371994132C6A4B10D/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:56, name:"Utes_2022", author:"Gecko---", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/2450612450630442405/965D26F8DC41A8AD8D5B41FC333649837CA53158/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:57, name:"Malvinas82", author:"Egoox Frost", github:null, status:"No dedicated map/repo verified.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/12355523633645735909/D0CFDDCB5C420F393969AD5E9D0EFDA2D1A91463/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:58, name:"Prison Island", author:"Kyroツ", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/15744146834013191405/435BD9156B680D38D640A7AB2A20CA5D57311C1B/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:59, name:"STALKER: THE ZONE", author:"stalkerthezone33", github:null, status:"Discord only (STALKERS ZONE).", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/54703244180340619/CB8354F2A887F6804911AC78BE7228F170F42BB3/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:60, name:"METRO: W.A.R. 2.0", author:"Juze", github:null, status:"Discord / server community only.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/15659041340401566784/BB360A2AC00B9252C6E02604C1AFAB545B328B96/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:61, name:"Bitterroot", author:"Mattty-Ice", github:"https://github.com/Mattty-Ice/Bitterroot-DayZ", status:"empty.Bitterroot", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/2048626881349115183/97793DAC734FDA051FCBA2C4BC7C291F1960D361/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:62, name:"Arsteinen", author:"philmriss", github:"https://github.com/philmriss78/MP-Mission-Arsteinen", status:"empty.arsteinen + empty.arsteinen_snow", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/15710051261896940254/9F5364C074E51548802F87C14FCB342CEDA6D919/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:63, name:"HASHIMA.GG Hashima Islands", author:"CreepyCrappyShow", github:"https://github.com/hashimagg/mission", status:"main.hashima · official", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/11980069882879156856/A0D995AFD968387DA57816B944BF2F3296F79650/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:64, name:"Sahrani", author:"philmriss", github:null, status:"Discord: discord.gg/vfNYgEU7ZU (Workshop).", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/16685690829899261313/DCD25EB41B9769C5952CF31774320E193F4D87C1/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:65, name:"Yiprit", author:"Oldnag", github:"https://github.com/M4ketech/Yiprit", status:"dayzOffline.Yiprit · community pack", kind:"partial",
+   img:"https://images.steamusercontent.com/ugc/15617456521887163347/4AAFC28CF84712ECA8999C4BF21D19B0B0C97E9F/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:66, name:"BanovFrost", author:"KubeloLive", github:"https://github.com/KubeloLive/Banov-Central-Economy", status:"dayzOffline.banovfrost · same Banov repo", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/12149643003728244434/6A23E2523F9A5E9B811E48F8777C8C987BFD9E22/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:67, name:"SiberiaMapPublic", author:"RedHunter", github:null, status:"Workshop only · no mission repo.", kind:"included",
+   img:"https://images.steamusercontent.com/ugc/16466781235488726406/BF98D2F469953325CC2D5CDF231696B8EC110806/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:68, name:"NewyorkWinter", author:"RedHunter", github:null, status:"XZone Discord (same as Newyork).", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/16466781235488726406/BF98D2F469953325CC2D5CDF231696B8EC110806/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:69, name:"The Channel dev version", author:"GoodCluck", github:null, status:"CE shared on author Discord.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/10963487304981124466/49C22BD598C2EEB92026632AC157180BB98AB053/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:70, name:"Avalon", author:"D3G0 STANK", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/14113434480707978514/42DE7C6F1A0AB0EDE52D7F1E6214DB24548326FD/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:71, name:"Medieval DayZ", author:"every1knowsdaveDevelopments", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/2272696714960677959/2D83320FB2ABE511E4D33569E36D2750203B339E/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:72, name:"Wild Island", author:"Yuval", github:"https://github.com/yuvalino/wild-island-server", status:"regular.WildIsland · official author", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/17980558298942344581/5EB32B8C14C97C3334863A9B91535644A8A7B51F/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:73, name:"Onforin STB", author:"Nosty", github:null, status:"Discord: discord.gg/wgNWFuvYKq", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/10302585433713275220/A8E72EC0250B8D80E79E85D7C6E5024B5730D2BC/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:74, name:"Evelone 2666", author:"Angela White", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/13495366043743765098/D1287D5F71BF7F51DD4A53F8AF863C3E2BEE9854/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:75, name:"Sangudo", author:"Kyroツ", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/13932103090929023607/33C45C5E0A4CD81647980C770156668B463C3A1A/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:76, name:"Prominsk", author:"𝕽𝕬𝕏", github:null, status:"No public repo.", kind:"missing",
+   img:"https://images.steamusercontent.com/ugc/16607605653345010067/F539AF200D686984130D6C0A075348A9780973A0/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"},
+  {n:77, name:"Nyheim_2.0", author:"D3G0 STANK", github:"https://github.com/kerkkoh/nyheim", status:"Same base as original Nyheim.", kind:"github",
+   img:"https://images.steamusercontent.com/ugc/15738015953926468814/AB6E21BFEA671AC4B70391AC13B4AF5589AC3CB4/?imw=200&imh=200&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=true"}
+];
+
+const grid = document.getElementById('grid');
+const q = document.getElementById('q');
+const sort = document.getElementById('sort');
+let filter = 'all';
+
+function labelKind(k){
+  if(k==='github') return {txt:'CONFIRMED', cls:'confirm'};
+  if(k==='partial') return {txt:'PARTIAL', cls:'partial'};
+  if(k==='included') return {txt:'IN MOD', cls:'included'};
+  return {txt:'NO SOURCE', cls:''};
+}
+
+function render(){
+  let a = maps.filter(m =>
+    (filter==='all' || m.kind===filter) &&
+    (`${m.name} ${m.author} ${m.status} ${m.github||''}`).toLowerCase().includes(q.value.toLowerCase())
+  );
+  if(sort.value==='az') a.sort((x,y)=>x.name.localeCompare(y.name));
+  if(sort.value==='za') a.sort((x,y)=>y.name.localeCompare(x.name));
+  if(sort.value==='status') a.sort((x,y)=>{
+    const r=k=>({github:0,partial:1,included:2,missing:3}[k]??9);
+    return r(x.kind)-r(y.kind)||x.name.localeCompare(y.name);
+  });
+  if(sort.value==='num') a.sort((x,y)=>x.n-y.n);
+
+  grid.innerHTML = a.map(m=>{
+    const L=labelKind(m.kind);
+    const gh=m.github
+      ? `<a class="link" href="${m.github}" target="_blank" rel="noopener">↗ GitHub</a>`
+      : `<span class="link disabled">No source</span>`;
+    const steam='https://steamcommunity.com/workshop/browse/?appid=221100&searchtext='+encodeURIComponent(m.name);
+    const thumb=m.img
+      ? `<img src="${m.img}" alt="${m.name}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.innerHTML='<div class=ph>NO PREVIEW</div>'">`
+      : `<div class="ph">NO PREVIEW</div>`;
+    return `<article class="card">
+      <div class="thumb">${thumb}</div>
+      <div class="body">
+        <div class="head">
+          <span class="num">MAP // ${String(m.n).padStart(2,'0')}</span>
+          <span class="status ${L.cls}">${L.txt}</span>
+        </div>
+        <h2>${m.name}</h2>
+        <div class="author">${m.author}</div>
+        <div class="note">${m.status}</div>
+        <div class="actions">${gh}<a class="link" href="${steam}" target="_blank" rel="noopener">↗ Steam</a></div>
+      </div>
+    </article>`;
+  }).join('');
+
+  document.getElementById('total').textContent = a.length;
+  document.getElementById('c-ok').textContent = maps.filter(m=>m.kind==='github').length;
+  document.getElementById('c-part').textContent = maps.filter(m=>m.kind==='partial').length;
+  document.getElementById('c-miss').textContent = maps.filter(m=>m.kind==='missing'||m.kind==='included').length;
+}
+
+q.addEventListener('input', render);
+sort.addEventListener('change', render);
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{
+  filter=b.dataset.filter;
+  document.querySelectorAll('[data-filter],#all').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  render();
+}));
+document.getElementById('all').addEventListener('click',()=>{
+  filter='all';
+  document.querySelectorAll('[data-filter],#all').forEach(x=>x.classList.remove('active'));
+  document.getElementById('all').classList.add('active');
+  render();
+});
+render();
+</script>
+</body>
+</html>
