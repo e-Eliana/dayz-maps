@@ -10,7 +10,7 @@ This is **not** a mirror of mission files. It is an index of where those files c
 
 ## Live index
 
-Open **`DayZ_MPMissions_Index_v03.html`** in a browser.
+Open **`index.html`** in a browser.
 
 - Filter by status: Confirmed / Partial / In mod / No source  
 - Search by map name, author, or repo  
