@@ -18,6 +18,14 @@ Open **`index.html`** in a browser.
 
 ---
 
+## Official Bohemia baselines
+
+For Chernarus / Nasdara / Livonia / Sakhal-style base economy files (not custom terrains):
+
+- [BohemiaInteractive/DayZ-Central-Economy](https://github.com/BohemiaInteractive/DayZ-Central-Economy)
+
+---
+
 ## Status legend
 
 | Status | Meaning |
@@ -58,14 +66,6 @@ Open **`index.html`** in a browser.
 | Chiemsee | [Core2Quad1/Updated-DayZ-Chiemsee-Mission-Files](https://github.com/Core2Quad1/Updated-DayZ-Chiemsee-Mission-Files) | Community update (not original author) |
 | Rostow / TakistanPlus / Raman | [CypeR79/DayZ-Projects](https://github.com/CypeR79/DayZ-Projects) | Author multi-map CE pack |
 | Yiprit | [M4ketech/Yiprit](https://github.com/M4ketech/Yiprit) | Community pack |
-
----
-
-## Official Bohemia baselines
-
-For Chernarus / Livonia / Sakhal-style base economy files (not custom terrains):
-
-- [BohemiaInteractive/DayZ-Central-Economy](https://github.com/BohemiaInteractive/DayZ-Central-Economy)
 
 ---
 
