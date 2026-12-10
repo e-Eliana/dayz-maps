@@ -1,75 +1,108 @@
-# DayZ MPMissions Index
+# DayZ MPMissions Index — Maps & Terrains Collection
 
-A curated hub and interactive web directory providing direct access to verified mission files (`mpmissions`), Central Economy (CE) templates, and server configurations for official and community-made DayZ maps.
+Verified public sources for **mpmissions** folders of custom DayZ maps from the Steam Workshop collection:
 
-This index tracks all **77 terrains** from the Steam Workshop **Maps & Terrains** collection alongside Bohemia Interactive's official releases.
+**[Maps & Terrains](https://steamcommunity.com/sharedfiles/filedetails/?id=3168935104)** (77 entries)
 
----
-
-## Live Index & Features
-
-Open `index.html` (or visit the deployed GitHub Pages site) to browse the full 77-map catalog with:
-* **Status Filtering:** Filter maps by *Confirmed* (usable Git repository), *Partial* (multi-map aggregators/configs), *In-Mod* (packed inside the Workshop mod folder), or *No Public Source*.
-* **Sorting & Search:** Sort alphabetically (A–Z / Z–A), by original collection order, or by verification status.
-* **Cross-Referenced Sources:** Every entry links to verified repositories, mission folder names (`dayzOffline.*` / `empty.*`), and Steam Workshop previews.
+This is **not** a mirror of mission files. It is an index of where those files can be obtained legally and reliably (author GitHub, community packs, Workshop embeds, or Discord-only projects).
 
 ---
 
-## Official Maps (Bohemia Interactive)
-* **Central Economy & Missions** (Chernarus+, Livonia/Enoch, Sakhal, Nasdara): https://github.com/BohemiaInteractive/DayZ-Central-Economy
-* **Terrain Samples** (Includes Utes test terrain): https://github.com
-* **Environment Assets** (Roads, power lines, misc): https://github.com
+## Live index
+
+Open **`DayZ_MPMissions_Index_v03.html`** in a browser.
+
+- Filter by status: Confirmed / Partial / In mod / No source  
+- Search by map name, author, or repo  
+- Steam preview thumbnails + direct GitHub links when available  
 
 ---
 
-## Verified Community Repositories (21 Confirmed Maps)
+## Status legend
 
-These repositories host usable `mpmissions` or Central Economy folders directly maintained by map authors or the community:
-
-* **Alteria** (`dayzOffline.alteria`): https://github.com
-* **Anastara** (`dayzOffline.anastara`): https://github.com
-* **Banov** (`dayzOffline.banov`): https://github.com
-* **BanovFrost** (`dayzOffline.banovfrost`): https://github.com
-* **Bitterroot** (`empty.bitterroot`): https://github.com
-* **Chiemsee** (`dayzOffline.chiemsee`): https://github.com
-* **Deadfall** (`dayz.Deadfall`): https://github.com
-* **Deer Isle** (`empty.deerisle`): https://github.com
-* **Esseker** (`dayzOffline.esseker`): https://github.com
-* **Hashima Islands** (`empty.hashima`): https://github.com
-* **Melkart** (`dayzOffline.melkart`): https://github.com
-* **Mystery Island** (`empty.MysteryIsland`): https://github.com
-* **Namalsk** (`regular.namalsk` / `hardcore.namalsk`): https://github.com
-* **Nyheim** (`dayzOffline.nyheim`): https://github.com
-* **Siberia** (`empty.Siberia`): https://github.com
-* **Stuart Island** (`ce` — GitLab): https://gitlab.com
-* **Swans Island** (`dayzOffline.swansisland`): https://github.com
-* **TakistanPlus** (`offline.takistan.plus`): https://github.com
-* **Valning** (`dayzOffline.valning` — Offline Edition): https://github.com
-* **VELA** (`dayzOffline.vela`): https://github.com
-* **Yiprit** (`empty.Yiprit`): https://github.com
+| Status | Meaning |
+|--------|---------|
+| **Confirmed** | Public repository exists and contains a usable mission folder (`dayzOffline.*`, `empty.*`, `regular.*`, etc.) |
+| **Partial** | Community fork, multi-map author repo, or non-GitHub mirror. Usable but not always official/up-to-date |
+| **In mod** | Mission files ship inside the Workshop package (no separate GitHub) |
+| **No source** | No public mission repo located. Often Discord / Patreon / private only |
 
 ---
 
-## Multi-Map Aggregators & Coordinate Hubs
+## Confirmed repositories (verified)
 
-Useful when a map author distributes mission files exclusively via Discord or packs them inside the Workshop mod:
-* **DayZ Expansion Missions** (Templates for BearIsland, Iztek, PNW, Rostow, etc.): https://github.com
-* **DayZ Maps XYZ** (Map dimensions and coordinates for Arsteinen, Green County, North Takistan, Raman, TheZone, etc.): https://github.com
-* **Multi-Map Server Configs**: https://github.com
+| Map | Repository | Mission folder / notes |
+|-----|------------|------------------------|
+| Anastara | [BATTLESQUATCH/anastara-mission](https://github.com/BATTLESQUATCH/anastara-mission) | `dayzOffline.anastara` |
+| Banov | [KubeloLive/Banov-Central-Economy](https://github.com/KubeloLive/Banov-Central-Economy) | `dayzOffline.banov` |
+| BanovFrost | same as Banov | `dayzOffline.banovfrost` |
+| BearIsland | [gotthardsen/BearIsland-Mission-files](https://github.com/gotthardsen/BearIsland-Mission-files) | `empty.BearIsland` (linked by author) |
+| Bitterroot | [Mattty-Ice/Bitterroot-DayZ](https://github.com/Mattty-Ice/Bitterroot-DayZ) | `empty.Bitterroot` |
+| Deadfall | [RaytoneDeadfall/DeadfallServerFiles](https://github.com/RaytoneDeadfall/DeadfallServerFiles) | Official author repo |
+| DeerIsle | [johnmclane666/Deerisle-Stable](https://github.com/johnmclane666/Deerisle-Stable) | `empty.deerisle` (V5.9) |
+| Esseker | [InclementDab/Esseker-Server](https://github.com/InclementDab/Esseker-Server) | `dayzOffline.Esseker` |
+| Green County | [davidou2a/GreenCountyFiles](https://github.com/davidou2a/GreenCountyFiles) | `dayzOffline.GreenCounty` (+ ColdWeather) |
+| Hashima | [hashimagg/mission](https://github.com/hashimagg/mission) | `main.hashima` |
+| Iztek | [ItsZarge/IztekMissionFiles](https://github.com/ItsZarge/IztekMissionFiles) | `empty.Iztek` |
+| Namalsk | [SumrakDZN/Namalsk-Server](https://github.com/SumrakDZN/Namalsk-Server) | `regular.namalsk` / `hardcore.namalsk` |
+| Nyheim / Nyheim 2.0 | [kerkkoh/nyheim](https://github.com/kerkkoh/nyheim) | `empty.nyheim` |
+| Arsteinen | [philmriss78/MP-Mission-Arsteinen](https://github.com/philmriss78/MP-Mission-Arsteinen) | `empty.arsteinen` (+ snow) |
+| SwansIsland | [johnmclane666/DayZ-Swansisland](https://github.com/johnmclane666/DayZ-Swansisland) | `empty.swansisland` |
+| VELA | [c4pwn/vela](https://github.com/c4pwn/vela) | `empty.Vela` |
+| Wild Island | [yuvalino/wild-island-server](https://github.com/yuvalino/wild-island-server) | `regular.WildIsland` |
+
+### Useful partial / community sources
+
+| Map | Repository | Notes |
+|-----|------------|-------|
+| Chiemsee | [Core2Quad1/Updated-DayZ-Chiemsee-Mission-Files](https://github.com/Core2Quad1/Updated-DayZ-Chiemsee-Mission-Files) | Community update (not original author) |
+| Rostow / TakistanPlus / Raman | [CypeR79/DayZ-Projects](https://github.com/CypeR79/DayZ-Projects) | Author multi-map CE pack |
+| Yiprit | [M4ketech/Yiprit](https://github.com/M4ketech/Yiprit) | Community pack |
 
 ---
 
-## Reference Collections & Tools
-* **Steam Workshop — Maps & Terrains Collection (77 Maps)**: https://steamcommunity.com
-* **DayZ Codex Maps**: https://dayzcodex.net
-* **XAM Interactive Map**: https://xam.nu
-* **OpticsDayZ**: https://opticsdayz.com
+## Official Bohemia baselines
+
+For Chernarus / Livonia / Sakhal-style base economy files (not custom terrains):
+
+- [BohemiaInteractive/DayZ-Central-Economy](https://github.com/BohemiaInteractive/DayZ-Central-Economy)
+
+---
+
+## Important notes
+
+1. **Version matching** — Always pair mission files with the same map build as the Workshop item. Mismatched CE / types / events will break spawns and economy.
+2. **Keys** — Copy the map author’s `.bikey` into the server `keys` folder.
+3. **Discord-only maps** — Many entries (Sahrani, Muerta, Onforin, STALKER Zone, Newyork, etc.) distribute missions only through Discord. Links rotate; check the Workshop page.
+4. **No redistribution** — This index links to original sources. Do not re-upload mission packs that authors keep private or behind Discord/Patreon.
+5. **Accuracy** — Repos can move or go private. Prefer the author’s Workshop description or Discord as the final source of truth.
+
+---
+
+## Counts (as of index v03)
+
+| Category | Approx. |
+|----------|---------|
+| Confirmed | 19 |
+| Partial | 12 |
+| In mod / no public source | ~46 |
+| **Total listed** | **77** |
 
 ---
 
 ## Contributing
 
-Missing a public mission repository or found an updated fork? Open an issue or submit a Pull Request with:
-1. **Map Name** (matching its Steam Workshop title)
-2. **Repository URL** (GitHub, GitLab, or Codeberg)
-3. **Mission Folder Name** (e.g., `dayzOffline.mapname` or `empty.mapname`)
+If you find:
+
+- a dead link  
+- a new official mission repo  
+- a better maintained community pack  
+
+open an issue or PR with the map name, Workshop ID, and GitHub URL. Only sources that actually contain a mission folder will be marked **Confirmed**.
+
+---
+
+## License
+
+This index (HTML + README) is documentation only.  
+All maps, missions, and assets remain property of their respective authors and Bohemia Interactive.
